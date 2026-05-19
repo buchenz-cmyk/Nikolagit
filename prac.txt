@@ -3,3 +3,5 @@ apple
 banana
 grape
 orange
+coconut
+pineapple
