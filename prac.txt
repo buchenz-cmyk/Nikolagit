@@ -1,7 +1,6 @@
 this is a prac
 apple 
 banana
-grape
 orange
 coconut
 pineapple
