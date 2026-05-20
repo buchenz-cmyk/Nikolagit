@@ -1110,7 +1110,7 @@ import re
 # print(res.group()) 
 
 #匹配网址
-li = ['www.baidu.com','www.python.org','http.jd.cn' ]
+li = ['www.baidu.com','www.python.org','http.jd.cn', 'www.google.com','www.github.com' ]
 # res = re.match(r'www(\.)\w+\1(com|org|cn)',li[0])
 for i in li:
     res = re.match(r'www(\.)\w+\1(com|org|cn)',i)
