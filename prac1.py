@@ -4,6 +4,7 @@
 # print(dic)
 # dic['gender']='male'
 # del dic['major']
+# print(dic)
 # print(len(dic))
 
 # li = [1,2,3,4,5]
@@ -19,7 +20,7 @@
 # for i in dic.items():
 #     print(i)
 
-#这个函数用于展示nonlocal的用法
+# 这个函数用于展示nonlocal的用法
 # def outer():
 #     a = 5
 #     def inner():
@@ -41,6 +42,7 @@
 # # we can use map function to apply the square function to each element in the list
 # squared_li = map(square,li)
 # # lets see how to get the result,the first way is to convert the map object to a list
+# print(squared_li)
 # squared_li = list(squared_li)
 # print(squared_li)
 # # the second way is to use a for loop to iterate through the map object
@@ -69,12 +71,12 @@
 # # 调用函数，假设文件名为 'number.txt'
 # read_number_from_file('number.txt')
 
-# #在这个文件中，我们将导入pytest.py中的变量和函数，并使用它们
-# import pytest
-# print(pytest.name)  # 输出: pytest
-# pytest.greet()      # 输出: Hello, pytest!
+#在这个文件中，我们将导入mytest.py中的变量和函数，并使用它们
+# import mytest
+# print(mytest.name)  # 输出: mytest
+# mytest.greet()      # 输出: Hello, mytest!
 
-# #编写一个简单的递归函数计算斐波那契数列的第n项
+#编写一个简单的递归函数计算斐波那契数列的第n项
 # def fibonacci(n):
 #     if n <= 1:
 #         return 1
@@ -174,7 +176,7 @@
 
 
 
-#多个装饰器的使用
+# #多个装饰器的使用
 # def outer1(fn):
 #     def inner1():
 #         print("this is the first decorator")
@@ -192,6 +194,7 @@
 # def login():
 #     print("this is the login function")
 # login()
+
 
 # #我们可以看到，装饰器的执行顺序是从下往上的，也就是说，outer2装饰器会先执行，然后才是outer1装饰器，这样我们就得到了输出结果：
 # def outer1(fn):
@@ -212,9 +215,9 @@
 
 
 
-# #接下来我们看看类的定义和使用
-# #类具具有三个主要的组成部分：属性、方法和构造函数
-# #首先我们简单定义一个类来表示一个人，这个类有三个属性：名字、年龄和性别，还有一个方法来介绍自己
+#接下来我们看看类的定义和使用
+#类具具有三个主要的组成部分：属性、方法和构造函数
+#首先我们简单定义一个类来表示一个人，这个类有三个属性：名字、年龄和性别，还有一个方法来介绍自己
 # class Person:
 #     index = "human" #这是一个类属性，所有的对象共享这个属性
 #     def __init__(self,name,age,gender):#self参数是指向当前对象的引用，在类的方法中必须有这个参数，虽然在调用方法时不需要传入这个参数，但是在定义方法时必须要有这个参数
@@ -263,8 +266,8 @@
 # print(pe._Person__age) #输出: 25 
 # pe.introduce()#在实例方法中也可访问私有属性 
 
-#私有属性/方法是通过在属性/方法名前加上双下划线来实现的，比如__age;
-#隐藏属性/方法是通过在属性/方法名前加上单下划线来实现的，比如_age：
+# #私有属性/方法是通过在属性/方法名前加上双下划线来实现的，比如__age;
+# #隐藏属性/方法是通过在属性/方法名前加上单下划线来实现的，比如_age：
 # class Person:
 #     name = "nikola" 
 #     _age = 24 #隐藏属性，外部可以访问但是不建议访问
@@ -323,7 +326,7 @@
 #         print('Person is eating')
 # class son(Person):
 #     def eat(self):
-#         # Person.eat(self) #这里直接调用父类的方法，传入self参数
+#         Person.eat(self) #这里直接调用父类的方法，传入self参数
 #         # super().eat() #这里使用super().方法名()来调用父类的方法
 #         # super(son,self).eat() #这里使用super(子类名,self).方法名()来调用父类的方法，这种方式在多重继承中比较常用，可以指定调用哪个父类的方法
 #         print('son is eating')
@@ -331,8 +334,8 @@
 #     def eat(self):
 #         #这里我们调用Person的方法
 #         # Person.eat(self) #这里直接调用父类的方法，传入self参数
-#         # super().eat() #这里使用super().方法名()来调用父类的方法，这里会调用son类的eat方法，因为son类是grandson类的直接父类
-#         super(son,self).eat() #这里使用super(子类名,self).方法名()来调用父类的方法，这里会调用Person类的eat方法，因为Person类是son类的直接父类
+#         super().eat() #这里使用super().方法名()来调用父类的方法，这里会调用son类的eat方法，因为son类是grandson类的直接父类
+#         # super(son,self).eat() #这里使用super(子类名,self).方法名()来调用父类的方法，这里会调用Person类的eat方法，因为Person类是son类的直接父类
 #         print('grandson is eating')
 # # man = son()
 # # man.eat()
@@ -360,7 +363,7 @@
 # c.method_c()
 
 
-#多态
+# #多态
 # class Animal(object):
 #     def eat(self):
 #         print("Animal is eating")
@@ -380,7 +383,7 @@
 # feed(cat())
 
 
-#静态方法
+# #静态方法
 # class Person:
 #     @staticmethod
 #     def greet(name):
@@ -391,7 +394,7 @@
 #使用静态方法，我们不需要创建对象就可以调用这个方法，可以直接通过类名来调用这个方法，这样我们就不需要创建对象了，这样可以节省内存空间，提高代码的效率。
 
     
-#类方法
+# #类方法
 # class Person(object):
 #     name = "nikola"
 #     @classmethod
@@ -418,6 +421,7 @@
 #     def __init__(self):
 #         self.name = 'nikola'
 #         print('name is:',self.name)
+
 # pe = Person()
 # print(pe)
 
@@ -434,11 +438,13 @@
 #         print('age is:',self.age)
 # pe1 = Person1("nikola",24)
 # print(pe1)
+# pe1 = Person1("Illya",20)
+# print(pe1)
 #new创建对象，init初始化对象；new返回对象引用，init定义实例属性；new是类级别方法，init是实例级别方法。
 
 
 
-#单例模式
+# #单例模式
 # class singleton():
 #     obj = None #这是一个类属性，用于保存单例对象的引用
 #     def __new__(cls,*args,**kwargs):
@@ -450,7 +456,7 @@
 # print(s1) 
 # print(s2) 
 # print(s1 is s2) #输出: True，这说明s1和s2是同一个对象的引用，这就是单例模式的特点，保证了整个程序中只有一个单例对象存在。
-#通过引入模块来实现单例模式
+# # 通过引入模块来实现单例模式
 # from test1 import te as te01
 # print(te01,id(te01))
 # from test1 import te as te02
@@ -459,11 +465,11 @@
 
 
 
-#一些魔法方法
+# # 一些魔法方法
 # class Person:
-#     '''这是一个Person类，用于表示一个人''' #多行注释
+#     '''这是一个Person类，用于表示一个人''' #多行注释，这个类的 docstring（文档字符串），用于说明该类的用途。
 #     pass
-# print(Person.__doc__)
+# print(Person.__doc__)#通过访问类的 __doc__ 属性，打印出该类的文档字符串。
 
 # import test1
 # te = test1.test()
@@ -485,9 +491,10 @@
 #         print("this is the __call__ method")
 # d = D()
 # d()
+# d.__call__()
 # print(callable(d)) #输出: True，这说明d对象是可调用的，因为我们在D类中定义了__call__方法，这个方法使得d对象成为一个可调用对象，我们可以像调用函数一样调用d对象，这就是__call__方法的作用。
 # print((d.__call__))
-
+# print(d)
 
 
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\huawei.txt')
@@ -515,21 +522,21 @@
 # print(content)
 # f.close()
 
-#写入模式
+# #写入模式
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\text1.txt','w')
 # f.write('this is a test file for writing')
-# # print(f.read())
+# #print(f.read()) #写入模式无法读取文件内容，会导致报错。
 # f.close()
 
-#读写模式
+# #读写模式
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\text1.txt','r+')
 # content = f.read()
 # print(content)
 # f.write('\nthis is a test file for reading and writing')
 # f.close()
-#r+模式会在文件的末尾追加内容，所以在使用r+模式时，我们需要先读取文件的内容，然后再写入新的内容，这样我们就可以在文件的末尾追加内容了。
+# #r+模式会在文件的末尾追加内容，所以在使用r+模式时，我们需要先读取文件的内容，然后再写入新的内容，这样我们就可以在文件的末尾追加内容了。
 
-#w+模式会在文件的开头写入内容，所以在使用w+模式时，我们需要先写入新的内容，然后再读取文件的内容，这样我们就可以在文件的开头写入内容了。
+# #w+模式会在文件的开头写入内容，所以在使用w+模式时，我们需要先写入新的内容，然后再读取文件的内容，这样我们就可以在文件的开头写入内容了。
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\text1.txt','w+')
 # f.write('this is a test file W+')
 # f.seek(0) #这里我们使用了seek()方法来将文件指针移动到文件的开头，这样我们就可以从文件的开头开始读取文件的内容了。
@@ -537,7 +544,7 @@
 # print(content)
 # f.close()
 
-#追加模式
+# # 追加模式
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\text1.txt','a')
 # f.write('\nthis is a test file for appending')
 # # print(f.read()) #这里我们使用了read()方法来读取文件的内容，但是由于我们打开文件的模式是追加模式，所以我们无法读取文件的内容了，这就是追加模式的特点，无法读取文件的内容，只能在文件的末尾追加内容。
@@ -545,14 +552,14 @@
 
 
 
-#文件定位操作
+# #文件定位操作
 # f = open('C:\\Users\\Nikola\\Desktop\\python prac\\text1.txt','w+')
 # f.write('this is a test file for seeking!')
 # pos = f.tell()
 # print("当前指针所在位置：", pos)
 # f.seek(0,0)
 # print("当前指针所在位置：", f.tell())
-# f.read()
+# print(f.read())
 # f.close()
 
 
@@ -563,14 +570,13 @@
 
 
 
-#接下来我们尝试读取一张图片
+# #接下来我们尝试读取一张图片
 # with open("C:\\Users\\Nikola\\Desktop\\新建文件夹 (2)\\Camelia.png","rb") as f:
 #     img = f.read()
 # print(type(img)) #输出: <class 'bytes'>，这说明img对象是一个字节对象，我们可以通过type()函数来查看这个对象的类型，这就是__class__属性的作用。
 # #然后我们尝试将这个图片写入到另一个文件中
 # with open("C:\\Users\\Nikola\\Desktop\\python prac\\Camelia_copy.png","wb") as k:
 #     k.write(img)
-
 
 
 #接下来我们看看可迭代对象和迭代器
@@ -592,8 +598,8 @@
 # print(dir(st1)) #输出: ['__iter__', '__next__', '__length_hint__']，这说明st1对象实现了__iter__()方法和__next__()方法，这就是迭代器对象的特点。
 
 # li = [1,2,3,4,5]
-# # for i in li:
-# #     print(i)
+# for i in li:
+#     print(i)
 # li2 = li.__iter__() 
 # print(li2)
 # print(next(li2))
@@ -602,7 +608,7 @@
 # print(next(li2))
 # print(next(li2))
 
-#这是一个自定义的迭代器类，它实现了__iter__()方法和__next__()方法，这样我们就可以使用for循环来遍历这个迭代器对象了。
+# #这是一个自定义的迭代器类，它实现了__iter__()方法和__next__()方法，这样我们就可以使用for循环来遍历这个迭代器对象了。
 # class myIterator:
 #     def __init__(self):
 #         self.num = 0
@@ -654,7 +660,7 @@
 
 
 
-#线程
+# # 线程
 # import time
 
 # def sing():
@@ -667,17 +673,17 @@
 #     time.sleep(3)
 #     print("跳完了~")
 
-#假如我们将两个函数先后执行，那么大约耗时5秒
+# # 假如我们将两个函数先后执行，那么大约耗时5秒
 # start = time.time()
 # sing()
 # dance()
 # end = time.time()
 # print("总耗时:", end - start)
 
-#我们可以使用线程来同时执行这两个函数，这样就可以节省时间了
+# # 我们可以使用线程来同时执行这两个函数，这样就可以节省时间了
 # import threading
 
-#程序有的默认是主线程，自己创建的子线程
+# # 程序有的默认是主线程，自己创建的子线程
 # if __name__ == "__main__":
 #     start = time.time()
 #     t1 = threading.Thread(target=sing) #这里我们创建了一个线程对象t1，并将sing函数作为参数传入，这样我们就可以在t1线程中执行sing函数了。
@@ -695,7 +701,7 @@
 # import time
 # import threading
 
-#带参数的任务函数
+# # 带参数的任务函数
 # def sing(song_name):
 #     print(f"我在唱歌~{song_name}")
 #     time.sleep(2)
@@ -719,7 +725,7 @@
 
 
 
-#多线程顺序随机
+# # 多线程顺序随机
 # import time
 # import threading
 
@@ -732,7 +738,7 @@
 #     for i in range(1,4):
 #         t = threading.Thread(target=print_num, args=(i,))
 #         t.start()
-#每个线程都会打印一个数字，顺序可能会不一样，因为线程的调度是由操作系统来决定的，所以我们无法预测线程的执行顺序，这就是多线程的特点，线程的执行顺序是不确定的。
+# # 每个线程都会打印一个数字，顺序可能会不一样，因为线程的调度是由操作系统来决定的，所以我们无法预测线程的执行顺序，这就是多线程的特点，线程的执行顺序是不确定的。
 
 # if __name__ == "__main__":
 #     threads = [] #这里我们创建了一个空列表来保存线程对象的引用，这样我们就可以在后面调用join()方法来等待线程执行完毕了。
@@ -745,7 +751,7 @@
 
 
 
-#接下来我们定义一个全局共享的变量，并在多个线程中访问和修改这个变量，这样我们就可以看到线程之间的竞争条件了。
+# # 接下来我们定义一个全局共享的变量，并在多个线程中访问和修改这个变量，这样我们就可以看到线程之间的竞争条件了。
 # import time
 # import threading
 
@@ -774,11 +780,11 @@
 #     #启动子线程
 #     t1.start()
 #     t2.start()
-#我们发现线程间执行的顺序是不确定的，有时候线程1先执行，有时候线程2先执行，这就是多线程的特点，线程的执行顺序是不确定的。
+# # 我们发现线程间执行的顺序是不确定的，有时候线程1先执行，有时候线程2先执行，这就是多线程的特点，线程的执行顺序是不确定的
 
 
 
-# #资源竞争
+#资源竞争
 # import threading
 # import time
 # #全局变量
@@ -793,17 +799,17 @@
 #     t1 = threading.Thread(target=add_count)
 #     t2 = threading.Thread(target=add_count)
 
-# #t1和t2线程同时执行这个操作时，可能会出现竞争条件，导致最终的count值不正确，这就是资源竞争的现象。
-#     t1.start()
-#     t2.start()
+# t1和t2线程同时执行这个操作时，可能会出现竞争条件，导致最终的count值不正确，这就是资源竞争的现象。
+    # t1.start()
+    # t2.start()
 
-# #线程同步,使用join和线程锁
+#线程同步,使用join和线程锁
 # t1.start()
 # t1.join() #等待t1线程执行完毕
 # t2.start()
 # t2.join() #等待t2线程执行完毕
 
-#创建互斥锁
+# 创建互斥锁
 # lock = threading.Lock()
 
 # def add_count():
@@ -849,11 +855,11 @@
 #     p1.start()
 #     p2.start()
 
-#带参数的任务函数
+# #带参数的任务函数
 # def sing(name,age):
 #     print(f"{age}岁的{name}在唱歌~")
 #     time.sleep(2)
-#     #查看进程id
+#     #查看进程id 
 #     print(f"唱歌的进程id是：{os.getpid()}，父进程id是：{os.getppid()}")
 #     print("唱完了~")
 
@@ -877,7 +883,7 @@
 #     print(f"p1进程id是：{p1.pid}，p2进程id是：{p2.pid}")
 #     print(f"p1进程是否存活：{p1.is_alive()}，p2进程是否存活：{p2.is_alive()}")
 
-#全局变量
+# #全局变量
 # count = 0
 # #任务函数
 # def add_count():
@@ -961,6 +967,9 @@
 #需求：用进程池处理7个计算任务，每个任务耗时约2秒，进程池大小设为3（模拟3核cpu）
 #任务函数
 # import multiprocessing
+# import time
+# from multiprocessing import Pool
+
 # def calculate(num):
 #     print(f"处理任务：{num}➡{num *3}")
 #     time.sleep(4)
@@ -969,7 +978,7 @@
 # if __name__ == "__main__":
 #     print(multiprocessing.cpu_count()) 
 #     #创建进程池
-#     p = Pool(processes=3)
+#     p = Pool(processes=7)
 
 #     result = []
 #     for i in range(1,8):
@@ -1056,7 +1065,7 @@
 
 
 #正则表达式
-import re
+# import re
 #匹配一个电话号码，格式为xxx-xxxxxxx，其中x是数字，前面3位是区号，后面7位是电话号码
 # res = re.match(r'\d{3}-\d{3,8}$', '010-12345') 
 
@@ -1064,15 +1073,16 @@ import re
 
 # res = re.match('[a-z].','showmaker')
 
+
 #\d匹配一个数字字符，等价于[0-9]
 #\D匹配一个非数字字符，等价于[^0-9]
-# res = re.match('.\d\d\d\d','k129982')
-# res = re.match('.\D\d','?,321')
+# res = re.match(r'.\d\d\d\d','k129982')
+# res = re.match(r'.\D\d','?,321')
 
 #\s匹配一个空白字符，等价于[ \t\n\r\f\v]
 #\S匹配一个非空白字符，等价于[^ \t\n\r\f\v]
-# res = re.match('.\s.','2 showmaker')
-# res = re.match('\S\S\S','@#$sed')
+# res = re.match(r'.\s.','2 showmaker')
+# res = re.match(r'\S\S\S','@#$sed')
 
 #\w匹配一个字母或数字或下划线字符，等价于[a-zA-Z0-9_]
 #\W匹配一个非字母或数字或下划线字符，等价于[^a-zA-Z0-9_]
@@ -1080,45 +1090,197 @@ import re
 # res = re.match(r'\W\W\W\W\W','??  \\sA1_我')
 
 # # *匹配前一个字符0次或多次
-# res = re.match('\w*','nikola')
+# res = re.match(r'\w*','nikola')
 
-# #+匹配前一个字符1次或多次
-# res = re.match('\w+','nikola')
+# # +匹配前一个字符1次或多次
+# res = re.match(r'\w+','nikola')
 
-# #?匹配前一个字符0次或1次
-# res = re.match('\w?','nikola')
+# # ?匹配前一个字符0次或1次
+# res = re.match(r'\w?','nikola')
 
 # #{n}匹配前一个字符n次
-# res = re.match('\w{5}','nikola')
+# res = re.match(r'\w{5}','nikola')
 
-#{n,m}匹配前一个字符至少n次，至多m次
-# res = re.match('\w{3,5}','nikola')
+# # {n,m}匹配前一个字符至少n次，至多m次
+# res = re.match(r'\w{3,5}','nikola')
 
-#^匹配字符串的开头
+# # ^匹配字符串的开头
 # res = re.match('^nikola','nikola like python')
 
-#$匹配字符串的结尾
+# # $匹配字符串的结尾
 # res = re.match('.{7}\w$','bingbing')
 
-# res = re.match('\d|\S','s234')#这里我们使用了|符号来表示或的关系，这样我们就可以匹配一个数字字符或者一个非空白字符了，这就是|符号的作用，表示或的关系。
-# res = re.match('\w*','buchenz@uci.edu')
-# res = re.match('\w*@(uci|qq|xjtu).edu','buchenz@uci,edu')#括号将uci、qq和xjtu三个选项分组在一起，表示匹配其中的任意一个选项，这就是括号的作用，表示分组的关系。
-# res = re.match(r'<(\w*)>\w*</\1>','<html>login</html>')#这里我们使用了<\w*>来匹配一个以<开头，以>结尾的字符串，这样我们就可以匹配一个标签了，这就是<和>符号的作用，表示标签的关系。
+# #这里我们使用了|符号来表示或的关系，这样我们就可以匹配一个数字字符或者一个非空白字符了，这就是|符号的作用，表示或的关系。
+# res = re.match('\d|\S','s234')
+
+# res = re.match(r'\w*','buchenz@uci.edu')
+
+# # 括号将uci、qq和xjtu三个选项分组在一起，表示匹配其中的任意一个选项，这就是括号的作用，表示分组的关系。
+# res = re.match(r'\w*@(uci|qq|xjtu).edu','buchenz@uci.edu')
+
+# #这里我们使用了<\w*>来匹配一个以<开头，以>结尾的字符串，这样我们就可以匹配一个标签了，这就是<和>符号的作用，表示标签的关系。
+# res = re.match(r'<(\w*)>\w*</\1>','<html>login</html>')
+
 # res = re.match(r'<(\w*)><(\w*)>.*</\2></\1>','<html><body>login</body></html>')
+
 # res = re.match(r'<(?P<tag1>\w*)><(?P<tag2>\w*)>.*</(?P=tag2)></(?P=tag1)>','<html><body>login</body></html>')
+
 # print(res)
 # print(res.group()) 
 
-#匹配网址
-li = ['www.baidu.com','www.python.org','http.jd.cn', 'www.google.com','www.github.com' ]
-# res = re.match(r'www(\.)\w+\1(com|org|cn)',li[0])
-for i in li:
-    res = re.match(r'www(\.)\w+\1(com|org|cn)',i)
-    if res:
-        print(f"{i}是一个合法的网址")
-    else:
-        print(f"{i}不是一个合法的网址")
+# #匹配网址
+# li = ['www.baidu.com','www.python.org','http.jd.cn', 'www.google.com','www.github.com' ]
+# for i in li:
+#     res = re.match(r'www(\.)\w+\1(com|org|cn)',i)
+#     if res:
+#         print(f"{i}是一个合法的网址")
+#     else:
+#         print(f"{i}不是一个合法的网址")
+
+# import re
+ 
+# line = "Cats are smarter than dogs"
+# # .* 表示任意匹配除换行符（\n、\r）之外的任何单个或多个字符
+# # (.*?) 表示"非贪婪"模式，只保存第一个匹配到的子串
+# matchObj = re.match( r'(.*) are (.*?) .*', line, re.M|re.I)
+ 
+# if matchObj:
+#    print ("matchObj.group() : ", matchObj.group())
+#    print ("matchObj.group(1) : ", matchObj.group(1)) #1代表匹配第一个括号里的内容
+#    print ("matchObj.group(2) : ", matchObj.group(2)) #2代表匹配第二个括号里的内容
+# else:
+#    print ("No match!!")
+
+# line = "Cats are smarter than dogs"
+ 
+# matchObj = re.match( r'dogs', line, re.M|re.I) #match从开头开始搜索，没有返回false
+# if matchObj:
+#    print ("match --> matchObj.group() : ", matchObj.group())
+# else:
+#    print ("No match!!")
+ 
+# matchObj = re.search( r'dogs', line, re.M|re.I) #search从任意位置开始搜索，返回第一个匹配到的结果
+# if matchObj:
+#    print ("search --> matchObj.group() : ", matchObj.group())
+# else:
+#    print ("No match!!")
+
+# #定义一个函数将字符串的数字翻倍
+# def double(matched):
+#     value = int(matched.group('value'))
+#     return str(value * 2)
+
+# s = 'A23G4HFD567'
+# print(re.sub(r'(?P<value>\d+)', double, s)) #sub()方法替换了匹配的字符串
+
+import re
+# result1 = re.findall(r'\d+','runoob 123 google 456') #输出所有字符串
+
+# pattern = re.compile(r'\d+')
+# result2 = pattern.findall('runoob 123 google 456') #输出所有数字串
+# result3 = pattern.findall('run88oob123google456',0,10) #从0到9范围内查找
+
+# print(result1)
+# print(result2)
+# print(result3)
+
+# result = re.findall(r'(\w+) = (\d+)', 'set width = 20 and height = 10 ')
+# print(result.group(1))
+
+# it = re.finditer(r'\d+','12ad34fe56gr6hf890') #返回一个迭代器对象，携带所有的子串
+
+# for i in it:
+#     print(i.group())
+
+# split = re.split(r'\W+','runoob, runoob, runoob.') #返回三个runoob，最后一个返回一个空字符串（末尾是点）
+# split2 = re.split(r'(\W+)', ' runoob, runoob, runoob.') #(\W+)捕获分割模式，不仅分割还保留分隔符（分割点前后没有内容返回空字符串）
+# split3 = re.split(r'\W+', ' runoob, runoob, runoob.', 1) #1表示只分割一次
+# print(split)
+# print(split2)
+# print(split3)
+
+# pattern = re.compile(r'www.\w+.(com|cn|org)') #re.compile记录字符串排列规则，pattern.match搜索指定字符串
+# result = pattern.match('www.baidu.com')
+# print(result.group())
 
 
 
+
+
+
+# x = b"hello"
+# y = x + b'world'
+# print(x)#输出: b'hello'，这说明x对象是一个字节对象，我们可以通过type()函数来查看这个对象的类型，这就是__class__属性的作用。
+# print(x.decode('utf-8'))#输出: hello，这说明我们成功地将一个字节对象转换成了一个字符串对象，这就是decode()方法的作用，将字节对象解码成字符串对象。
+# print(y)
+# x = b"hello"
+# if x[0] == ord("h"):    # ord("h") 返回 104
+#     print("第一个元素是 'h'")
+
+#接下来我们看看类的文档字符串和方法的文档字符串
+# class Person:
+#     """人物类，用于表示一个人的基本信息"""
+
+#     def __init__(self, name, age):
+#         """
+#         初始化人物对象
+
+#         参数:
+#             name: 姓名
+#             age: 年龄
+#         """
+#         self.name = name
+#         self.age = age
+
+#     def introduce(self):
+#         """介绍这个人"""
+#         return f"我叫{self.name}，今年{self.age}岁"
+
+# # 访问类的文档
+# print(Person.__doc__)
+
+# # 访问方法的文档
+# print(Person.introduce.__doc__)
+
+# txt = "Google Runoob Taobao!"
+# x = "mSa"
+# y = "eJo"
+# z = "odnght"   # 设置删除的字符
+# mytable = txt.maketrans(x, y, z)
+# print(txt.translate(mytable))
+
+# n = input("")
+# s = "〇一二三四五六七八九"
+# for c in "0123456789": 
+#   n = n.replace(c, s[eval(c)])
+# print(n)
+
+# basket  =  set(['apple','banana','orange','pear','grape'])
+# a = set('abracadabra')
+# b = set('alacazam')
+# # print(a)
+# # print(b)
+# print(a-b) #差集
+# print(a|b) #并集
+# print(a&b) #交集
+# print(a^b) #对称差集
+
+# a = {x for x in 'abracadabra' if x not in 'abc'}
+# print(a)
+
+# thisset = set(("google", "runoob","taobao"))
+# thisset.update({1,3})
+# print(thisset)
+# thisset.update([1,4],[5,6])
+# print(thisset)
+# thisset.remove(3)
+# print(thisset)
+# # thisset.remove(10) #remove元素不存在将报错
+# thisset.discard(10) #discard元素不存在不会报错
+
+# x = {"apple", "banana", "cherry"}
+# y = {"google", "runoob", "apple"}
+
+# x.symmetric_difference_update(y) #对称差集更新
+# print(x) 
 
